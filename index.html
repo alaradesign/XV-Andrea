@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#241333">
+<title>Andrea | Mis XV años</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --oro: #e9c77f;
+  --crema: #fff0d3;
+  --morado: #241333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--morado);
+  color: var(--crema);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  overflow-x: hidden;
+}
+
+body.bloqueado {
+  overflow: hidden;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+.fondo {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(18,8,35,.18),rgba(18,8,35,.48)),
+    url('fondo-principal.png') center center / cover no-repeat;
+  z-index: -3;
+}
+
+/* FAROLES ANIMADOS */
+
+#faroles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.farol {
+  position: absolute;
+  bottom: -180px;
+  opacity: 0;
+  animation: flotar linear infinite;
+  filter: drop-shadow(0 0 12px #ffb748);
+}
+
+@keyframes flotar {
+  0% {
+    transform: translate(0,0) rotate(-5deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: .85;
+  }
+  80% {
+    opacity: .7;
+  }
+  100% {
+    transform: translate(40px,-130vh) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+/* PORTADA */
+
+#portada {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(20,9,36,.20),rgba(20,9,36,.35)),
+    url('fondo-principal.png') center / cover no-repeat;
+  transition: opacity 1.5s, visibility 1.5s;
+}
+
+#portada.ocultar {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.titulo-portada {
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 5px;
+  color: var(--oro);
+  text-shadow: 0 2px 10px #000;
+}
+
+.nombre {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(76px, 17vw, 125px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 12px 0;
+  color: var(--oro);
+  text-shadow: 0 3px 15px #281022;
+}
+
+.sobre-contenedor {
+  position: relative;
+  width: min(88vw, 430px);
+  aspect-ratio: 3 / 2;
+  margin: 50px 0 24px;
+  perspective: 1000px;
+}
+
+.sobre {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 25px #0009);
+  transition: transform 1.5s, opacity 1.5s;
+  z-index: 2;
+}
+
+.carta {
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 3 / 4;
+  left: 17.5%;
+  bottom: 5%;
+  background: url('pergamino.png') center / 100% 100% no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #502b48;
+  opacity: 0;
+  transform: translateY(15%) scale(.65);
+  transition: transform 1.8s, opacity 1.2s;
+  z-index: 1;
+}
+
+.carta span {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(32px, 9vw, 55px);
+}
+
+.abierto .sobre {
+  transform: translateY(45%) rotateX(18deg);
+  opacity: 0;
+}
+
+.abierto .carta {
+  opacity: 1;
+  transform: translateY(-15%) scale(1.15);
+}
+
+.boton {
+  display: inline-block;
+  border: 1px solid var(--oro);
+  background: linear-gradient(145deg,#51285f,#281335);
+  color: var(--crema);
+  padding: 15px 30px;
+  border-radius: 40px;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  box-shadow: 0 0 20px #e9c77f30;
+  transition: transform .3s, opacity .5s;
+}
+
+.boton:hover {
+  transform: scale(1.04);
+}
+
+.instruccion {
+  font-size: 18px;
+  font-style: italic;
+  text-align: center;
+  margin-top: 15px;
+}
+
+/* INVITACIÓN */
+
+main {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+}
+
+.escena {
+  position: relative;
+  min-height: 100svh;
+  padding: 65px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.escena h2 {
+  font-family: 'Great Vibes', cursive;
+  color: var(--oro);
+  font-size: clamp(48px, 12vw, 72px);
+  font-weight: 400;
+  margin: 10px 0 20px;
+}
+
+.escena p {
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+.revelar {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1.5s, transform 1.5s;
+}
+
+.revelar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sello-real {
+  width: 95px;
+  filter: drop-shadow(0 0 20px #ffc65d55);
+}
+
+.subtitulo {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 5px;
+  font-size: 16px;
+}
+
+.marco-foto {
+  width: min(78vw, 340px);
+  aspect-ratio: 4 / 5;
+  position: relative;
+  margin: 25px auto;
+}
+
+.marco-foto > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+}
+
+.foto-pendiente {
+  position: absolute;
+  top: 16%;
+  left: 17%;
+  width: 66%;
+  height: 65%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#633c76,#241333);
+  color: var(--oro);
+  padding: 15px;
+}
+
+.foto-pendiente span {
+  font-family: 'Great Vibes', cursive;
+  font-size: 95px;
+}
+
+.pergamino {
+  width: 100%;
+  max-width: 490px;
+  aspect-ratio: 3 / 4;
+  background: url('pergamino.png') center / 100% 100% no-repeat;
+  color: #49253d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 23% 15%;
+}
+
+.pergamino h2 {
+  color: #60374f;
+  font-size: clamp(32px, 9vw, 55px);
+  margin: 0 0 10px;
+}
+
+.pergamino p {
+  font-size: clamp(17px, 4.5vw, 23px);
+  margin: 8px 0;
+  line-height: 1.3;
+}
+
+.torre {
+  width: min(65vw, 260px);
+  max-height: 400px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 25px #f8c95d44);
+}
+
+.decoracion {
+  width: 85px;
+  margin: 10px auto;
+}
+
+.separador {
+  color: var(--oro);
+  font-size: 28px;
+  letter-spacing: 10px;
+  margin: 20px 0;
+}
+
+.pendiente {
+  font-style: italic;
+  font-size: 17px !important;
+}
+
+.panel {
+  width: 100%;
+  border: 1px solid #e9c77f88;
+  border-radius: 120px 120px 18px 18px;
+  background: rgba(33,15,50,.78);
+  padding: 45px 25px;
+  backdrop-filter: blur(5px);
+}
+
+#musicaBoton {
+  position: fixed;
+  right: 15px;
+  top: 15px;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--oro);
+  border-radius: 50%;
+  background: #281335dd;
+  color: var(--oro);
+  font-size: 22px;
+}
+
+footer {
+  background: #1b0d29e8;
+  padding: 40px 20px;
+  text-align: center;
+  border-top: 1px solid #e9c77f66;
+}
+
+footer img {
+  width: 110px;
+  border-radius: 8px;
+}
+
+footer p {
+  font-size: 17px;
+}
+
+footer a {
+  color: var(--oro);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .farol {
+    display: none;
+  }
+}
+
+</style>
+</head>
+
+<body class="bloqueado">
+
+<div class="fondo"></div>
+<div id="faroles" aria-hidden="true"></div>
+
+<audio id="musica" loop preload="none">
+  <source src="musica-autorizada.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicaBoton"
+  aria-label="Reproducir música"
+  hidden>♫</button>
+
+<!-- APERTURA -->
+
+<section id="portada">
+
+  <div class="titulo-portada">Mis XV años</div>
+
+  <h1 class="nombre">Andrea</h1>
+
+  <div class="sobre-contenedor" id="sobre">
+
+    <div class="carta">
+      <p>Mis XV años</p>
+      <span>Andrea</span>
+    </div>
+
+    <img class="sobre"
+      src="sobre.png"
+      alt="Sobre real de la invitación">
+
+  </div>
+
+  <button class="boton" id="abrir">
+    Abrir invitación
+  </button>
+
+  <p class="instruccion">
+    Una historia mágica está por comenzar...
+  </p>
+
+</section>
+
+<main id="invitacion" inert>
+
+<!-- PRESENTACIÓN -->
+
+<section class="escena revelar">
+
+  <img src="sello.png" class="sello-real" alt="">
+
+  <p class="subtitulo">Mis XV años</p>
+
+  <h2 class="nombre">Andrea</h2>
+
+  <div class="marco-foto">
+
+    <div class="foto-pendiente">
+      <span>A</span>
+    </div>
+
+    <img src="marco.png" alt="Marco ornamental">
+
+  </div>
+
+  <p>
+    Un sueño, quince años<br>
+    y una historia que apenas comienza...
+  </p>
+
+  <div class="separador">✧ ☀ ✧</div>
+
+  <p class="instruccion">
+    Desliza para descubrir mi historia
+  </p>
+
+</section>
+
+<!-- DEDICATORIA -->
+
+<section class="escena revelar">
+
+  <div class="pergamino">
+
+    <h2>Mi historia</h2>
+
+    <p>
+      Cada sueño tiene su propia luz,
+      y hoy ha llegado el momento
+      de dejar brillar el mío.
+    </p>
+
+    <p>
+      Acompáñame a escribir
+      el capítulo más mágico
+      de mi historia.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FAMILIA -->
+
+<section class="escena revelar">
+
+  <img src="torre.png" class="torre" alt="">
+
+  <h2>Con amor</h2>
+
+  <p>
+    Con la bendición de Dios<br>
+    y el amor de mi familia.
+  </p>
+
+  <div class="panel">
+
+    <div class="subtitulo">Mis padres</div>
+
+    <p class="pendiente">
+      Nombres por confirmar
+    </p>
+
+    <div class="separador">✧</div>
+
+    <div class="subtitulo">Mis padrinos</div>
+
+    <p class="pendiente">
+      Nombres por confirmar
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FECHA -->
+
+<section class="escena revelar">
+
+  <img src="farol-decorativo.png"
+       class="decoracion" alt="">
+
+  <h2>Una noche mágica</h2>
+
+  <div class="panel">
+
+    <p class="subtitulo">Reserva la fecha</p>
+
+    <p>Fecha por confirmar</p>
+
+    <div class="separador">☀</div>
+
+    <p>
+      Una noche llena de sueños,
+      alegría y momentos inolvidables.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- UBICACIÓN -->
+
+<section class="escena revelar">
+
+  <h2>El gran día</h2>
+
+  <div class="pergamino">
+
+    <h2>Ceremonia</h2>
+
+    <p>Lugar y horario por confirmar</p>
+
+    <div class="separador" style="color:#94652d">✧</div>
+
+    <h2>Recepción</h2>
+
+    <p>Lugar y horario por confirmar</p>
+
+  </div>
+
+</section>
+
+<!-- VESTIMENTA -->
+
+<section class="escena revelar">
+
+  <div class="panel">
+
+    <h2>Dress code</h2>
+
+    <p class="pendiente">
+      Código de vestimenta por confirmar
+    </p>
+
+    <div class="separador">✧ ☀ ✧</div>
+
+    <h2>Regalos</h2>
+
+    <p>
+      Tu presencia será el mejor regalo
+      en esta noche tan especial.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CONFIRMACIÓN -->
+
+<section class="escena revelar">
+
+  <img src="sello.png" class="sello-real" alt="">
+
+  <h2>Te espero</h2>
+
+  <p>
+    Hay momentos que brillan
+    para siempre en nuestra memoria.
+    Quiero compartir este contigo.
+  </p>
+
+  <div class="separador">✧ ☀ ✧</div>
+
+  <p class="subtitulo">Confirmación de asistencia</p>
+
+  <p class="pendiente">
+    Disponible próximamente
+  </p>
+
+  <h2 class="nombre">Andrea</h2>
+
+  <p>Mis XV años</p>
+
+</section>
+
+</main>
+
+<footer>
+
+  <img src="logo-alara.jpeg" alt="Alara Design">
+
+  <p>
+    Diseño de invitaciones digitales<br>
+    <strong>Alara Design</strong>
+  </p>
+
+  <a href="https://wa.me/526692481161"
+     target="_blank" rel="noopener">
+    Cotiza tu invitación
+  </a>
+
+  <p style="font-size:13px;opacity:.7">
+    Propuesta visual · Datos por confirmar
+  </p>
+
+</footer>
+
+<script>
+
+const musica = document.getElementById('musica');
+const musicaBoton = document.getElementById('musicaBoton');
+const abrir = document.getElementById('abrir');
+const portada = document.getElementById('portada');
+const sobre = document.getElementById('sobre');
+const invitacion = document.getElementById('invitacion');
+
+function actualizarMusica() {
+  musicaBoton.textContent = musica.paused ? '♫' : 'Ⅱ';
+  musicaBoton.setAttribute(
+    'aria-label',
+    musica.paused ? 'Reproducir música' : 'Pausar música'
+  );
+}
+
+musica.addEventListener('play', actualizarMusica);
+musica.addEventListener('pause', actualizarMusica);
+
+abrir.addEventListener('click', () => {
+
+  abrir.disabled = true;
+  abrir.style.opacity = '0';
+
+  musica.play().catch(() => {
+    actualizarMusica();
+  });
+
+  sobre.classList.add('abierto');
+
+  const reducirMovimiento = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  setTimeout(() => {
+
+    portada.classList.add('ocultar');
+    portada.inert = true;
+    invitacion.inert = false;
+
+    document.body.classList.remove('bloqueado');
+
+    musicaBoton.hidden = false;
+
+    window.scrollTo(0,0);
+
+    document.querySelector('.escena')
+      .classList.add('visible');
+
+  }, reducirMovimiento ? 50 : 2400);
+
+});
+
+musicaBoton.addEventListener('click', () => {
+
+  if (musica.paused) {
+    musica.play().catch(actualizarMusica);
+  } else {
+    musica.pause();
+  }
+
+});
+
+/* FAROLES FLOTANTES */
+
+const contenedor = document.getElementById('faroles');
+
+for (let i = 0; i < 16; i++) {
+
+  const farol = document.createElement('img');
+
+  farol.src = 'farol.png';
+  farol.className = 'farol';
+  farol.alt = '';
+
+  farol.style.left = Math.random() * 94 + '%';
+  farol.style.width = 22 + Math.random() * 48 + 'px';
+  farol.style.animationDuration =
+    18 + Math.random() * 20 + 's';
+  farol.style.animationDelay =
+    -Math.random() * 35 + 's';
+
+  contenedor.appendChild(farol);
+
+}
+
+/* TRANSICIONES AL DESLIZAR */
+
+if ('IntersectionObserver' in window) {
+
+  const observador = new IntersectionObserver(
+    entradas => {
+      entradas.forEach(entrada => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visible');
+          observador.unobserve(entrada.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll('.revelar')
+    .forEach(elemento => observador.observe(elemento));
+
+} else {
+
+  document.querySelectorAll('.revelar')
+    .forEach(elemento => elemento.classList.add('visible'));
+
+}
+
+</script>
+
+</body>
+</html>
