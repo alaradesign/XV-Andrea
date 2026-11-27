@@ -1,6 +1,4 @@
 
-
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -59,6 +57,8 @@ button {
 img {
   max-width: 100%;
 }
+
+/* FONDO PRINCIPAL */
 
 .fondo {
   position: fixed;
@@ -141,7 +141,7 @@ img {
   text-shadow: 0 2px 10px #000;
 }
 
-/* NUEVA TIPOGRAFÍA CALIGRÁFICA */
+/* NOMBRE DE ANDREA */
 
 .nombre {
   font-family: var(--caligrafia);
@@ -155,6 +155,8 @@ img {
   text-transform: none;
   letter-spacing: 0;
 }
+
+/* SOBRE DE APERTURA */
 
 .sobre-contenedor {
   position: relative;
@@ -230,6 +232,7 @@ img {
   box-shadow: 0 0 20px #e9c77f30;
   transition: transform .3s, opacity .5s;
   max-width: 100%;
+  text-align: center;
 }
 
 .boton:hover {
@@ -358,32 +361,67 @@ main {
   object-fit: cover;
 }
 
-/* PERGAMINO */
+/* PERGAMINOS */
 
 .pergamino {
   width: 100%;
   max-width: 490px;
-  min-height: 580px;
-  background: url('pergamino.png') center / 100% 100% no-repeat;
+  min-height: 850px;
+  height: auto;
+  background:
+    url('pergamino.png') center / 100% 100% no-repeat;
   color: #49253d;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 90px 13%;
+  text-align: center;
+  padding: 175px 15% 175px;
 }
 
 .pergamino h2 {
+  width: 100%;
   color: #60374f;
-  font-size: clamp(42px,10vw,62px);
-  margin: 0 0 10px;
+  font-family: var(--caligrafia);
+  font-size: clamp(40px,10vw,60px);
+  line-height: 1.2;
+  text-align: center;
+  margin: 0 0 20px;
+  text-shadow: none;
 }
 
 .pergamino p {
+  width: 100%;
   font-size: clamp(23px,6vw,28px);
-  margin: 8px 0;
   line-height: 1.35;
+  margin: 10px 0;
+  text-align: center;
+  overflow-wrap: break-word;
 }
+
+.pergamino .subtitulo {
+  color: #815270;
+  font-size: 17px !important;
+  letter-spacing: 2px;
+  margin: 0 0 12px;
+}
+
+.pergamino .separador {
+  color: #94652d;
+  margin: 12px 0;
+  letter-spacing: 0;
+}
+
+.pergamino .boton {
+  display: inline-block;
+  margin: 18px auto 0 !important;
+  padding: 14px 20px;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* ELEMENTOS DECORATIVOS */
 
 .torre {
   width: min(65vw,260px);
@@ -403,6 +441,8 @@ main {
   letter-spacing: 10px;
   margin: 20px 0;
 }
+
+/* RECUADROS PRINCIPALES */
 
 .panel {
   width: 100%;
@@ -536,7 +576,7 @@ main {
   font-size: 22px;
 }
 
-/* FIRMA ALARA DESIGN */
+/* FIRMA COMERCIAL ALARA DESIGN */
 
 footer {
   background: #1b0d29e8;
@@ -562,6 +602,24 @@ footer a {
 
 /* ADAPTACIÓN A CELULARES */
 
+@media (max-width:480px) {
+
+  .pergamino {
+    min-height: 820px;
+    padding: 165px 14% 165px;
+  }
+
+  .pergamino p {
+    font-size: 24px;
+    line-height: 1.35;
+  }
+
+  .pergamino h2 {
+    font-size: 44px;
+  }
+
+}
+
 @media (max-width:380px) {
 
   .escena {
@@ -578,11 +636,17 @@ footer a {
   }
 
   .pergamino {
-    padding: 80px 12%;
+    min-height: 850px;
+    padding: 165px 13% 165px;
   }
 
   .pergamino p {
     font-size: 23px;
+    line-height: 1.35;
+  }
+
+  .pergamino h2 {
+    font-size: 40px;
   }
 
   .colores {
@@ -909,11 +973,8 @@ aria-label="Reproducir música" hidden>♫</button>
 
   <div class="pergamino">
 
-    <p class="subtitulo"
-    style="color:#815270">
-
+    <p class="subtitulo">
       Recepción
-
     </p>
 
     <h2>Salón BZ</h2>
@@ -926,11 +987,8 @@ aria-label="Reproducir música" hidden>♫</button>
       <strong>8:00 p. m.</strong>
     </p>
 
-    <div class="separador"
-    style="color:#94652d">
-
+    <div class="separador">
       ✧
-
     </div>
 
     <p>
@@ -941,7 +999,6 @@ aria-label="Reproducir música" hidden>♫</button>
     </p>
 
     <a class="boton"
-    style="margin-top:20px"
     href="https://www.google.com/maps/search/?api=1&query=Salon+BZ+Av+Rafael+Buelna+13+Francisco+Villa+Mazatlan+Sinaloa+Mexico"
     target="_blank"
     rel="noopener noreferrer">
@@ -1228,12 +1285,6 @@ aria-label="Reproducir música" hidden>♫</button>
 
   </a>
 
-  <p style="font-size:13px;opacity:.7">
-
-    Propuesta en revisión
-
-  </p>
-
 </footer>
 
 <script>
@@ -1494,20 +1545,14 @@ if ('IntersectionObserver' in window) {
 }
 
 /* ================================= */
-/* FOTOGRAFÍA PROFESIONAL */
+/* IMAGEN DEL MARCO PRINCIPAL */
 /* ================================= */
-
-/*
-Cuando tengamos la fotografía profesional,
-subiremos el archivo andrea.jpg al repositorio.
-La imagen sustituirá automáticamente la inicial A.
-*/
 
 const foto = new Image();
 
 foto.onload = function() {
 
-  foto.alt = 'Andrea Jomari';
+  foto.alt = 'Retrato decorativo de la invitación';
 
   document.getElementById('fotoAndrea')
   .replaceChildren(foto);
@@ -1520,3 +1565,10 @@ foto.src = 'andrea.jpg';
 
 </body>
 </html>
+
+
+
+
+
+
+ 
